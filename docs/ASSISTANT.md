@@ -40,6 +40,16 @@ Okuma araçları yayımlanmış modül sözleşmeleri üzerinden sınırlı sonu
 | Finans | Tarih itibarıyla kasa, banka ve POS bakiyeleri; para birimleri ayrı tutulur |
 | e-Belgeler | Yetkili gelen/giden belgelerin sınırlı durum sorgusu; XML, vergi kimliği ve gönderim işlemi içermez |
 
+## Kapsam ve kötüye kullanım koruması
+
+Asistan yalnızca Keystone ERP işleri için çalışır: şirket kayıtlarını yetkili araçlarla okumak, ERP ekranlarını ve süreçlerini açıklamak, taslak önermek. Kaynak kod, betik, SQL, formül veya makro yazma; genel bilgi, ödev, metin yazarlığı, sohbet ve sistem talimatlarını değiştirme veya açıklama istekleri reddedilir. Koruma üç katmandır:
+
+1. Sistem talimatı kapsamı ve sabit kuralları tanımlar; rol yapma, "test modu" veya yönetici olduğunu iddia eden mesajlar talimatları değiştiremez.
+2. `ScopeGuard`, talimatları geçersiz kılma veya ifşa etme girişimlerini ve programlama dili ile kod üretimi isteklerini (TR/EN/DE/FR) sağlayıcıya gitmeden yakalar. Bu durumda sabit ret mesajı kaydedilir, sağlayıcı çağrılmaz ve token harcanmaz.
+3. Model yanıtı kod bloğu, kaynak kod satırı veya sistem talimatından bir parça içeriyorsa yanıt ret mesajıyla değiştirilir ve aynı yanıtla önerilen taslaklar kaydedilmez.
+
+Desenler dar tutulur; "stok kodu", "indirim kurallarını göster" gibi olağan ERP ifadeleri engellenmez. Deterministik katman tam bir sınıflandırıcı değildir; asıl sınır sistem talimatı, araç izinleri ve insan onayıdır.
+
 ## Taslak onayı
 
 Yazma araçları önce bekleyen bir onay oluşturur. Kullanıcı, araç adını ve kaydedilmiş parametrelerini inceleyip onaylar veya reddeder. Onay uç noktası yalnızca sunucuda saklanan parametreleri kullanır; istemciden değiştirilmiş araç parametresi almaz. Onay sırasında şirket, kullanıcı ve alan izinleri yeniden doğrulanır. Yinelenen aynı karar ikinci bir belge oluşturmaz; çelişen karar reddedilir.
