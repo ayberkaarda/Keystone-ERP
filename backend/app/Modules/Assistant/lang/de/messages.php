@@ -8,6 +8,7 @@ return [
     'failed' => 'Der Assistent konnte diese Nachricht nicht abschließen. Versuchen Sie es später erneut.',
     'interrupted' => 'Diese Nachricht wurde unterbrochen.',
     'rejected' => 'Sie haben diesen Entwurf abgelehnt.',
+    'out_of_scope' => 'Ich kann nur bei Keystone-ERP-Aufgaben helfen, etwa bei den Datensätzen, Berichten und Entwürfen Ihres Unternehmens.',
     'errors' => [
         'ASSISTANT_DISABLED' => 'Der Assistent ist deaktiviert.',
         'ASSISTANT_NOT_CONFIGURED' => 'Konfigurieren Sie Anbieter und Modell des Assistenten.',

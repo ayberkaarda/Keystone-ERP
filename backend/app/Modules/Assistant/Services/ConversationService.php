@@ -26,7 +26,7 @@ use Throwable;
 
 final readonly class ConversationService
 {
-    public function __construct(private CompanyContext $context, private AssistantAccess $access, private PrivacyFilter $privacy, private TokenBudget $budget) {}
+    public function __construct(private CompanyContext $context, private AssistantAccess $access, private PrivacyFilter $privacy, private TokenBudget $budget, private ScopeGuard $guard) {}
 
     /** @return Builder<Conversation> */
     public function owned(User $user): Builder
@@ -138,6 +138,18 @@ final readonly class ConversationService
         $audit = app(ToolAudit::class);
         try {
             $this->access->authorize($user);
+            if ($this->guard->rejectsInput($turn->prompt)) {
+                // Clear abuse is answered locally: the provider is never called and no tokens are spent.
+                $this->refuse($user, $turn);
+                $failed = false;
+                $turn->message->refresh();
+                foreach (mb_str_split($turn->message->content, 160) as $text) {
+                    $emit('delta', ['text' => $text]);
+                }
+                $emit('done', ['conversation' => $this->detail($turn->conversation->refresh())]);
+
+                return;
+            }
             $history = app(ConversationHistory::class)->load($turn->conversation, $turn->message->request_id);
             $agent = new ErpAssistant($user, $history);
             $audit->message = $turn->message;
@@ -175,8 +187,26 @@ final readonly class ConversationService
         }
     }
 
+    private function refuse(User $user, Turn $turn): void
+    {
+        DB::transaction(function () use ($turn, $user): void {
+            $conversation = $this->owned($user)->lockForUpdate()->findOrFail($turn->conversation->id);
+            if ($conversation->lease_token !== $turn->lease) {
+                throw new AssistantException('ASSISTANT_BUSY', 'The processing lease has expired.');
+            }
+            $turn->message->update(['content' => (string) __('assistant::messages.out_of_scope'), 'status' => MessageStatus::Completed]);
+            $conversation->update(['version' => $conversation->version + 1, 'lease_token' => null, 'busy_until' => null]);
+        });
+    }
+
     private function complete(Message $message, AgentResponse $response, User $user): void
     {
+        if ($this->guard->rejectsOutput($response->text, ErpAssistant::SCOPE)) {
+            // Source code or leaked instructions: drop the reply and any drafts proposed with it.
+            $message->update(['content' => (string) __('assistant::messages.out_of_scope'), 'status' => MessageStatus::Completed]);
+
+            return;
+        }
         $tools = [];
         foreach (app(ToolRegistry::class)->forUser($user) as $tool) {
             $tools[$tool->name()] = $tool;
