@@ -8,6 +8,7 @@ return [
     'failed' => 'L’assistant n’a pas pu terminer ce message. Réessayez plus tard.',
     'interrupted' => 'Ce message a été interrompu.',
     'rejected' => 'Vous avez refusé ce brouillon.',
+    'out_of_scope' => 'Je peux uniquement vous aider pour des tâches Keystone ERP, comme les enregistrements, rapports et brouillons de votre société.',
     'errors' => [
         'ASSISTANT_DISABLED' => 'L’assistant est désactivé.',
         'ASSISTANT_NOT_CONFIGURED' => 'Configurez le fournisseur et le modèle de l’assistant.',

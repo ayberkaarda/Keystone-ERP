@@ -8,6 +8,7 @@ return [
     'failed' => 'The assistant could not complete this message. Try again later.',
     'interrupted' => 'This message was interrupted.',
     'rejected' => 'You rejected this draft.',
+    'out_of_scope' => 'I can only help with Keystone ERP tasks, such as the records, reports and drafts of your company.',
     'errors' => [
         'ASSISTANT_DISABLED' => 'The assistant is disabled.',
         'ASSISTANT_NOT_CONFIGURED' => 'Configure the assistant provider and model.',

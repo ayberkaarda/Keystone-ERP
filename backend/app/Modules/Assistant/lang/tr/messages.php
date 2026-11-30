@@ -8,6 +8,7 @@ return [
     'failed' => 'Asistan bu mesajı tamamlayamadı. Daha sonra yeniden deneyin.',
     'interrupted' => 'Bu mesajın işlenmesi kesintiye uğradı.',
     'rejected' => 'Bu taslağı reddettiniz.',
+    'out_of_scope' => 'Yalnızca Keystone ERP ile ilgili işlerde yardımcı olabilirim; örneğin şirketinizin kayıtları, raporları ve taslakları.',
     'errors' => [
         'ASSISTANT_DISABLED' => 'Asistan devre dışı.',
         'ASSISTANT_NOT_CONFIGURED' => 'Asistan sağlayıcısını ve modelini yapılandırın.',
