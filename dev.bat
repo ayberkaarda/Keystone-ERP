@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "PHP84_DIR=C:\Users\Ayber\AppData\Local\Microsoft\WinGet\Packages\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe"
+set "PHP84_DIR=%LOCALAPPDATA%\Microsoft\WinGet\Packages\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe"
 where php >nul 2>nul
 if errorlevel 1 (
   set "PATH=%PHP84_DIR%;%PATH%"
@@ -12,8 +12,8 @@ docker compose up -d
 if errorlevel 1 exit /b 1
 call :waitport 5433 || exit /b 1
 call :waitport 6379 || exit /b 1
-start "Keystone API" /D "%~dp0backend" cmd /k "php artisan serve --host=0.0.0.0 --port=8000"
-start "Keystone Reverb" /D "%~dp0backend" cmd /k "php artisan reverb:start --host=0.0.0.0 --port=8080"
+start "Keystone API" /D "%~dp0backend" cmd /k "php artisan serve --host=127.0.0.1 --port=8000"
+start "Keystone Reverb" /D "%~dp0backend" cmd /k "php artisan reverb:start --host=127.0.0.1 --port=8080"
 start "Keystone Queue" /D "%~dp0backend" cmd /k "php artisan queue:work"
 start "Keystone Scheduler" /D "%~dp0backend" cmd /k "php artisan schedule:work"
 start "Keystone Frontend" /D "%~dp0" cmd /k "npm run dev --workspace frontend"
