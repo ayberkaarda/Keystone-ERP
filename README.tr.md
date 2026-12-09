@@ -108,7 +108,7 @@ npm run dev --workspace frontend
 | Mailpit | http://localhost:8025 (SMTP: 1025) |
 | MinIO | http://localhost:9001 (API: 9000) |
 
-Compose uygulamayı değil, altyapı servislerini başlatır. PostgreSQL ilk kurulumda `keystone` ve `keystone_test` veritabanlarını oluşturur; `pg_trgm` ve `pgcrypto` eklentilerini açar. Şirkete ait varsayılan referans tanımları şirket oluşturulurken hazırlanır.
+Compose uygulamayı değil, altyapı servislerini başlatır. Tüm portlar yalnızca 127.0.0.1 üzerinde yayınlanır; `dev.bat` de API ve Reverb'i loopback'e bağlar, böylece geliştirme parolaları ağdaki diğer makinelerden erişilemez. PostgreSQL ilk kurulumda `keystone` ve `keystone_test` veritabanlarını oluşturur; `pg_trgm` ve `pgcrypto` eklentilerini açar. Şirkete ait varsayılan referans tanımları şirket oluşturulurken hazırlanır.
 
 ## E-belge sınırları
 
