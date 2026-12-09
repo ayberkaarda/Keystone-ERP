@@ -108,7 +108,7 @@ npm run dev --workspace frontend
 | Mailpit | http://localhost:8025 (SMTP: 1025) |
 | MinIO | http://localhost:9001 (API: 9000) |
 
-Compose starts infrastructure services, not the application. PostgreSQL's initial setup creates `keystone` and `keystone_test` and enables `pg_trgm` and `pgcrypto`. Company reference defaults are provisioned when a company is created.
+Compose starts infrastructure services, not the application. Every port is published on 127.0.0.1 only and `dev.bat` binds the API and Reverb to loopback too, so the development credentials are never reachable from other machines on the network. PostgreSQL's initial setup creates `keystone` and `keystone_test` and enables `pg_trgm` and `pgcrypto`. Company reference defaults are provisioned when a company is created.
 
 ## E-document boundaries
 
